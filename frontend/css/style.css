@@ -1,4 +1,6 @@
-/* 🐾 寵物收集遊戲樣式 */
+/* 🐾 寵物收集遊戲樣式 - Pac-Man 主題 */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
 * {
     margin: 0;
     padding: 0;
@@ -7,9 +9,12 @@
 
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: #000000;
     min-height: 100vh;
-    color: #333;
+    color: #ffffff;
+    background-image:
+        radial-gradient(circle at 20% 20%, rgba(0, 0, 255, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(0, 0, 200, 0.08) 0%, transparent 50%);
 }
 
 .game-container {
@@ -21,34 +26,39 @@ body {
 header {
     text-align: center;
     margin-bottom: 30px;
-    color: white;
+    color: #FFE000;
+    font-family: 'Press Start 2P', monospace, sans-serif;
 }
 
 header h1 {
-    font-size: 2.5em;
+    font-size: 2em;
     margin-bottom: 10px;
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    text-shadow: 0 0 10px #FFE000, 0 0 20px #FFE000, 0 0 40px rgba(255, 224, 0, 0.4);
+    letter-spacing: 2px;
 }
 
 .player-info {
-    background: rgba(255,255,255,0.2);
+    background: rgba(0, 0, 200, 0.2);
     padding: 10px 20px;
-    border-radius: 25px;
+    border-radius: 4px;
     display: inline-block;
-    backdrop-filter: blur(10px);
+    border: 2px solid #1e1eff;
+    box-shadow: 0 0 10px rgba(30, 30, 255, 0.5), inset 0 0 10px rgba(30, 30, 255, 0.1);
 }
 
 .stats span {
     margin: 0 15px;
     font-weight: bold;
+    color: #FFE000;
+    font-size: 0.9em;
 }
 
 .section {
-    background: rgba(255,255,255,0.95);
+    background: rgba(0, 0, 30, 0.9);
     padding: 30px;
-    border-radius: 20px;
-    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
-    backdrop-filter: blur(10px);
+    border-radius: 4px;
+    border: 3px solid #1e1eff;
+    box-shadow: 0 0 20px rgba(30, 30, 255, 0.4), inset 0 0 30px rgba(0, 0, 50, 0.5);
 }
 
 .login-form {
@@ -58,68 +68,95 @@ header h1 {
 
 .login-form input {
     padding: 15px 20px;
-    font-size: 1.2em;
-    border: 2px solid #ddd;
-    border-radius: 25px;
+    font-size: 1.1em;
+    background: #000010;
+    border: 2px solid #1e1eff;
+    border-radius: 4px;
     margin-right: 10px;
     outline: none;
-    transition: border-color 0.3s;
+    color: #ffffff;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    box-shadow: 0 0 8px rgba(30, 30, 255, 0.3);
+}
+
+.login-form input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
 }
 
 .login-form input:focus {
-    border-color: #667eea;
+    border-color: #FFE000;
+    box-shadow: 0 0 15px rgba(255, 224, 0, 0.4);
 }
 
 .btn {
-    padding: 15px 30px;
-    border: none;
-    border-radius: 25px;
-    font-size: 1em;
+    padding: 12px 28px;
+    border: 2px solid #FFE000;
+    border-radius: 4px;
+    font-size: 0.95em;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: all 0.2s ease;
     font-weight: bold;
-}
-
-.btn.primary {
-    background: linear-gradient(45deg, #667eea, #764ba2);
-    color: white;
-}
-
-.btn.primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    background: transparent;
+    color: #FFE000;
+    letter-spacing: 1px;
 }
 
 .btn:hover {
+    background: #FFE000;
+    color: #000000;
+    box-shadow: 0 0 15px rgba(255, 224, 0, 0.6);
     transform: translateY(-1px);
+}
+
+.btn.primary {
+    background: #FFE000;
+    color: #000000;
+    border-color: #FFE000;
+    box-shadow: 0 0 15px rgba(255, 224, 0, 0.4);
+}
+
+.btn.primary:hover {
+    background: #fff176;
+    box-shadow: 0 0 25px rgba(255, 224, 0, 0.8);
+    transform: translateY(-2px);
 }
 
 .game-tabs {
     display: flex;
     margin-bottom: 20px;
-    border-bottom: 2px solid #eee;
+    border-bottom: 2px solid #1e1eff;
+    gap: 4px;
 }
 
 .tab-btn {
     flex: 1;
-    padding: 15px;
+    padding: 12px;
     border: none;
-    background: none;
+    background: rgba(0, 0, 50, 0.5);
     cursor: pointer;
-    font-size: 1em;
+    font-size: 0.9em;
+    color: rgba(255, 255, 255, 0.6);
     transition: all 0.3s;
     border-bottom: 3px solid transparent;
+    border-radius: 4px 4px 0 0;
+}
+
+.tab-btn:hover {
+    color: #FFE000;
+    background: rgba(0, 0, 100, 0.4);
 }
 
 .tab-btn.active {
-    border-bottom-color: #667eea;
-    color: #667eea;
+    border-bottom-color: #FFE000;
+    color: #FFE000;
     font-weight: bold;
+    background: rgba(255, 224, 0, 0.08);
+    text-shadow: 0 0 8px rgba(255, 224, 0, 0.5);
 }
 
 .tab-content {
     display: none;
-    animation: fadeIn 0.5s ease-in;
+    animation: fadeIn 0.4s ease-in;
 }
 
 .tab-content.active {
@@ -139,24 +176,30 @@ header h1 {
 }
 
 .pet-card {
-    background: white;
-    border-radius: 15px;
+    background: rgba(0, 0, 30, 0.95);
+    border-radius: 4px;
     padding: 20px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-    transition: transform 0.3s ease;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
     cursor: pointer;
-    border: 2px solid transparent;
+    border: 2px solid #1e1eff;
+    box-shadow: 0 0 8px rgba(30, 30, 255, 0.3);
 }
 
 .pet-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    box-shadow: 0 0 20px rgba(30, 30, 255, 0.6);
 }
 
-.pet-card.common { border-color: #95a5a6; }
-.pet-card.rare { border-color: #3498db; }
-.pet-card.epic { border-color: #9b59b6; }
-.pet-card.legendary { border-color: #f39c12; }
+/* Ghost colors for rarities */
+.pet-card.common  { border-color: #aaaaaa; box-shadow: 0 0 8px rgba(170,170,170,0.3); }
+.pet-card.rare    { border-color: #00B0FF; box-shadow: 0 0 8px rgba(0,176,255,0.3); }
+.pet-card.epic    { border-color: #FF69B4; box-shadow: 0 0 8px rgba(255,105,180,0.3); }
+.pet-card.legendary { border-color: #FF3300; box-shadow: 0 0 12px rgba(255,51,0,0.4); }
+
+.pet-card.common:hover  { box-shadow: 0 0 20px rgba(170,170,170,0.5); }
+.pet-card.rare:hover    { box-shadow: 0 0 20px rgba(0,176,255,0.6); }
+.pet-card.epic:hover    { box-shadow: 0 0 20px rgba(255,105,180,0.6); }
+.pet-card.legendary:hover { box-shadow: 0 0 25px rgba(255,51,0,0.7); }
 
 .pet-header {
     text-align: center;
@@ -164,29 +207,32 @@ header h1 {
 }
 
 .pet-name {
-    font-size: 1.3em;
+    font-size: 1.2em;
     font-weight: bold;
     margin-bottom: 5px;
+    color: #ffffff;
 }
 
 .pet-type {
-    color: #666;
+    color: rgba(255, 255, 255, 0.5);
     font-size: 0.9em;
 }
 
 .pet-rarity {
-    padding: 5px 10px;
-    border-radius: 15px;
-    font-size: 0.8em;
+    padding: 4px 10px;
+    border-radius: 3px;
+    font-size: 0.75em;
     font-weight: bold;
     margin-top: 5px;
     display: inline-block;
+    letter-spacing: 1px;
 }
 
-.rarity-common { background: #ecf0f1; color: #34495e; }
-.rarity-rare { background: #ebf5ff; color: #2980b9; }
-.rarity-epic { background: #f4ecff; color: #8e44ad; }
-.rarity-legendary { background: #fff8e1; color: #f57c00; }
+/* Ghost-themed rarity badges */
+.rarity-common    { background: rgba(170,170,170,0.15); color: #aaaaaa; border: 1px solid #aaaaaa; }
+.rarity-rare      { background: rgba(0,176,255,0.15);   color: #00B0FF; border: 1px solid #00B0FF; }
+.rarity-epic      { background: rgba(255,105,180,0.15); color: #FF69B4; border: 1px solid #FF69B4; }
+.rarity-legendary { background: rgba(255,51,0,0.15);    color: #FF5533; border: 1px solid #FF5533; }
 
 .pet-stats {
     margin-top: 15px;
@@ -196,7 +242,8 @@ header h1 {
     display: flex;
     justify-content: space-between;
     margin-bottom: 8px;
-    font-size: 0.9em;
+    font-size: 0.85em;
+    color: rgba(255,255,255,0.8);
 }
 
 .pet-actions {
@@ -207,7 +254,7 @@ header h1 {
 
 .pet-actions .btn {
     flex: 1;
-    padding: 8px 12px;
+    padding: 8px 10px;
     font-size: 0.8em;
 }
 
@@ -220,17 +267,19 @@ header h1 {
     font-size: 8em;
     margin: 20px 0;
     animation: bounce 2s infinite;
+    filter: drop-shadow(0 0 20px rgba(255, 224, 0, 0.5));
 }
 
 @keyframes bounce {
     0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
-    40% { transform: translateY(-10px); }
-    60% { transform: translateY(-5px); }
+    40% { transform: translateY(-12px); }
+    60% { transform: translateY(-6px); }
 }
 
 .rarity-rates {
     margin-top: 20px;
-    color: #666;
+    color: rgba(255,255,255,0.5);
+    font-size: 0.9em;
 }
 
 .shop-items {
@@ -243,12 +292,20 @@ header h1 {
     justify-content: space-between;
     align-items: center;
     padding: 20px;
-    background: #f8f9fa;
-    border-radius: 10px;
+    background: rgba(0, 0, 50, 0.5);
+    border-radius: 4px;
+    border: 1px solid #1e1eff;
+    transition: border-color 0.3s;
+}
+
+.shop-item:hover {
+    border-color: #FFE000;
+    box-shadow: 0 0 10px rgba(255, 224, 0, 0.2);
 }
 
 .shop-item span {
-    font-size: 1.2em;
+    font-size: 1.1em;
+    color: #ffffff;
 }
 
 .achievements-list {
@@ -260,14 +317,16 @@ header h1 {
     display: flex;
     align-items: center;
     padding: 15px;
-    background: #f8f9fa;
-    border-radius: 10px;
-    border-left: 5px solid #28a745;
+    background: rgba(0, 0, 50, 0.5);
+    border-radius: 4px;
+    border-left: 5px solid #FFE000;
+    box-shadow: -3px 0 10px rgba(255, 224, 0, 0.2);
 }
 
 .achievement.locked {
-    border-left-color: #6c757d;
-    opacity: 0.6;
+    border-left-color: #333366;
+    opacity: 0.5;
+    box-shadow: none;
 }
 
 .message-box {
@@ -275,12 +334,15 @@ header h1 {
     top: 20px;
     right: 20px;
     padding: 15px 25px;
-    background: #28a745;
-    color: white;
-    border-radius: 10px;
+    background: rgba(0, 0, 30, 0.95);
+    color: #FFE000;
+    border: 2px solid #FFE000;
+    border-radius: 4px;
+    box-shadow: 0 0 20px rgba(255, 224, 0, 0.4);
     transform: translateX(400px);
     transition: transform 0.3s ease;
     z-index: 1000;
+    font-weight: bold;
 }
 
 .message-box.show {
@@ -288,7 +350,9 @@ header h1 {
 }
 
 .message-box.error {
-    background: #dc3545;
+    color: #FF5533;
+    border-color: #FF5533;
+    box-shadow: 0 0 20px rgba(255, 85, 51, 0.4);
 }
 
 .modal {
@@ -299,36 +363,48 @@ header h1 {
     top: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0,0,0,0.5);
+    background-color: rgba(0, 0, 0, 0.75);
 }
 
 .modal-content {
-    background-color: #fefefe;
+    background: rgba(0, 0, 30, 0.98);
+    border: 3px solid #1e1eff;
+    box-shadow: 0 0 40px rgba(30, 30, 255, 0.5);
     margin: 5% auto;
     padding: 30px;
-    border-radius: 15px;
+    border-radius: 4px;
     width: 80%;
     max-width: 500px;
     position: relative;
+    color: #ffffff;
 }
 
 .close {
-    color: #aaa;
+    color: rgba(255,255,255,0.5);
     float: right;
     font-size: 28px;
     font-weight: bold;
     cursor: pointer;
+    transition: color 0.2s;
 }
 
 .close:hover {
-    color: #000;
+    color: #FFE000;
+    text-shadow: 0 0 10px rgba(255, 224, 0, 0.6);
 }
 
 .empty-message {
     text-align: center;
-    color: #666;
+    color: rgba(255, 255, 255, 0.4);
     font-style: italic;
     padding: 40px;
+}
+
+/* section heading colours */
+.section h2, .section h3 {
+    color: #FFE000;
+    text-shadow: 0 0 8px rgba(255, 224, 0, 0.3);
+    margin-bottom: 16px;
 }
 
 /* 響應式設計 */
@@ -336,15 +412,19 @@ header h1 {
     .game-container {
         padding: 10px;
     }
-    
+
+    header h1 {
+        font-size: 1.3em;
+    }
+
     .pets-grid {
         grid-template-columns: 1fr;
     }
-    
+
     .game-tabs {
         flex-wrap: wrap;
     }
-    
+
     .tab-btn {
         min-width: 120px;
     }
